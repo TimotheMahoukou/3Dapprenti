@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz | 3D Apprenti</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <a href="index.html" class="marque">3D Apprenti</a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Cours</a>
+      <a href="quiz.html" aria-current="page">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="quiz" aria-labelledby="quiz-titre">
+      <h1 id="quiz-titre">Devine le modifier</h1>
+      <p id="quiz-question"></p>
+      <div id="quiz-indice"></div>
+      <div id="quiz-reponses"></div>
+      <!-- Le résultat est lu à voix haute à chaque changement -->
+      <p id="quiz-message" aria-live="polite"></p>
+      <p id="quiz-score">Score : 0 / 0</p>
+      <button type="button" id="quiz-suivante" hidden>Question suivante</button>
+    </section>
+
+    <p><a href="index.html">Revoir le cours</a></p>
+  </main>
+
+  <script src="js/modifieur.js"></script>
+  <script src="data/modifiers.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

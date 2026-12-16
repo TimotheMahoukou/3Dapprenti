@@ -3,21 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nom du festival</title>
+  <title>Les modifiers de Blender | 3D Apprenti</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <h1>Nom du festival</h1>
+  <header class="entete">
+    <a href="index.html" class="marque">3D Apprenti</a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html" aria-current="page">Cours</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
   </header>
 
   <main>
-    <h2>Programme</h2>
-    <ul id="programme"></ul>
+    <section class="intro">
+      <h1>Les modifiers de Blender</h1>
+      <p>Un modifier change la forme d'un objet automatiquement, sans toucher au modèle d'origine. Tu peux le régler, le désactiver ou le supprimer à tout moment.</p>
+    </section>
+
+    <section class="lecon">
+      <h2>Ajouter un modifier</h2>
+      <ol>
+        <li>Sélectionne ton objet.</li>
+        <li>Dans le panneau des propriétés, ouvre l'onglet avec la clé à molette.</li>
+        <li>Clique sur « Add Modifier » et choisis une catégorie, par exemple Generate ou Deform.</li>
+        <li>Change les réglages : le résultat s'affiche en direct.</li>
+      </ol>
+    </section>
+
+    <section class="lecon">
+      <h2>L'ordre compte</h2>
+      <p>Les modifiers se calculent de haut en bas : chacun part du résultat du précédent. Avec les mêmes modifiers dans un autre ordre, tu peux obtenir une autre forme.</p>
+      <p>Exemple : place Mirror au-dessus de Subdivision. L'objet est d'abord complété, puis lissé en entier, et la jointure au milieu reste propre.</p>
+    </section>
+
+    <section class="lecon">
+      <h2>Appliquer un modifier</h2>
+      <p>« Apply » rend le résultat définitif : le modifier disparaît et la forme devient modifiable point par point. Attends d'en avoir vraiment besoin, car tu perds les réglages.</p>
+    </section>
+
+    <section aria-labelledby="titre-modifiers">
+      <h2 id="titre-modifiers">Les modifiers à connaître</h2>
+      <p>« Conso » indique si le modifier fait beaucoup travailler l'ordinateur. « Depend » veut dire que ça varie selon tes réglages.</p>
+
+      <div class="filtres">
+        <button type="button" id="tout" class="actif" aria-pressed="true">Tout voir</button>
+        <button type="button" id="tri-conso" aria-pressed="false">Conso</button>
+        <button type="button" id="tri-note" aria-pressed="false">Meilleure note</button>
+        <button type="button" id="tri-nom" aria-pressed="false">A → Z</button>
+        <button type="button" id="tri-type" aria-pressed="false">Type</button>
+      </div>
+
+      <ul id="modifieur-container"></ul>
+    </section>
+
+    <section class="fin-cours">
+      <h2>Tu as tout retenu ?</h2>
+      <a href="quiz.html" class="bouton">Faire le quiz</a>
+    </section>
   </main>
 
-  <script src="js/Evenement.js"></script>
-  <script src="data/evenements.js"></script>
+  <script src="js/modifieur.js"></script>
+  <script src="data/modifiers.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

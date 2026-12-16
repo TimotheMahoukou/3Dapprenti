@@ -1,6 +1,22 @@
+:root {
+  --fond: #000;
+  --carte: #111;
+  --bordure: #333;
+  --texte: #f2f2f2;
+  --texte-doux: #999;
+  --accent: #fff;
+}
+
+html {
+  background: var(--fond);
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
+  background: var(--fond) url("../assets/fond.png") center / cover no-repeat fixed;
+  color: var(--texte);
+  min-height: 100vh;
 }
 
 header,
@@ -10,6 +26,19 @@ main {
   padding: 1rem;
 }
 
+header {
+  border-bottom: 1px solid var(--bordure);
+}
+
+h1,
+h2 {
+  color: var(--accent);
+}
+
+a {
+  color: var(--texte);
+}
+
 #programme {
   list-style: none;
   padding: 0;
@@ -17,6 +46,270 @@ main {
   gap: 1rem;
 }
 
-.carte {
+#modifieur-container {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 1rem;
+}
 
+.carte {
+  padding: 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: rgba(17, 17, 17, 0.75);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.15s;
+}
+
+.carte:hover {
+  border-color: #666;
+}
+
+.carte-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.carte h3 {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.carte h3::first-letter {
+  text-transform: uppercase;
+}
+
+.carte-note {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.carte dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1rem;
+  margin: 0;
+}
+
+.carte dt {
+  color: var(--texte-doux);
+}
+
+.carte dd {
+  margin: 0;
+  text-align: right;
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filtres button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--texte);
+  font: inherit;
+  cursor: pointer;
+}
+
+.filtres button:hover {
+  border-color: #666;
+}
+
+.filtres button.actif {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+
+/* Quiz */
+#quiz {
+  margin: 2rem 0;
+  padding: 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: rgba(17, 17, 17, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+#quiz-titre {
+  margin-top: 0;
+}
+
+#quiz-indice {
+  display: grid;
+  place-items: center;
+  min-height: 9rem;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+#quiz-reponses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 0.5rem;
+}
+
+#quiz button {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--texte);
+  font: inherit;
+  cursor: pointer;
+}
+
+#quiz-reponses button::first-letter {
+  text-transform: uppercase;
+}
+
+#quiz button:hover:enabled {
+  border-color: #666;
+}
+
+#quiz button:disabled {
+  color: var(--texte-doux);
+  cursor: default;
+}
+
+#quiz button.juste {
+  border-color: #4ade80;
+  color: #4ade80;
+}
+
+#quiz button.faux {
+  border-color: #f87171;
+  color: #f87171;
+}
+
+#quiz-message {
+  min-height: 1.5em;
+  font-weight: 600;
+}
+
+/* Navigation */
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 2rem;
+}
+
+.marque {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.entete nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.entete nav a {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.entete nav a:hover {
+  text-decoration: underline;
+}
+
+.entete nav a[aria-current="page"] {
+  background: var(--accent);
+  color: #000;
+}
+
+/* Cours */
+.intro {
+  max-width: 38rem;
+  padding: 3rem 0 2rem;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.lecon {
+  max-width: 38rem;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+.lecon li {
+  margin-bottom: 0.4rem;
+}
+
+/* Les infos restent alignées en bas, même si les textes n'ont pas la même longueur */
+.carte {
+  display: flex;
+  flex-direction: column;
+}
+
+.carte img {
+  margin-bottom: 1rem;
+}
+
+.carte p {
+  margin: 0 0 0.75rem;
+  line-height: 1.5;
+}
+
+.carte .carte-exemple {
+  color: #bbb;
+}
+
+.carte dl {
+  margin-top: auto;
+}
+
+.fin-cours {
+  margin: 3rem 0;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bouton:hover {
+  background: #ccc;
+}
+
+#titre-modifiers + p {
+  max-width: 38rem;
+  line-height: 1.6;
+}
+
+/* Petit écran : le texte passe sur l'image, je l'assombris pour rester lisible */
+@media (max-width: 60rem) {
+  body {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("../assets/fond.png");
+  }
 }
