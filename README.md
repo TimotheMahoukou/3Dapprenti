@@ -40,4 +40,5 @@ Sceance1 :
 
 | Séance | Ce qu'on a fait | Ce qui bloque |
 |--------|-----------------|---------------|
-| 1      |                 |               |
+| 1      | j'ai complétement oublier le journal de bord
+| 6      |   le quizz      |               |
