@@ -18,7 +18,7 @@ Timothé
 ## Le festival
 
 - Theme : tutoriel de 3d
-- Jeu : quizz sur les base de la 3D
+- Jeu : quizz sur les modifiers de blender
 
 ## Lancer le projet
 
