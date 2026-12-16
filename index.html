@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Les modifiers de Blender | 3D Apprenti</title>
+  <title>Les bases de la 3D | 3D Apprenti</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -17,12 +17,59 @@
 
   <main>
     <section class="intro">
-      <h1>Les modifiers de Blender</h1>
-      <p>Un modifier change la forme d'un objet automatiquement, sans toucher au modèle d'origine. Tu peux le régler, le désactiver ou le supprimer à tout moment.</p>
+      <h1>Les bases de la 3D dans Blender</h1>
+      <p>Découvre d'abord de quoi est fait un objet 3D, puis comment le transformer avec les modifiers.</p>
     </section>
 
     <section class="lecon">
-      <h2>Ajouter un modifier</h2>
+      <h2>1. Le mesh</h2>
+      <p>Un mesh (« maillage » en français) est la structure d'un objet 3D. Il est fait de trois éléments : des points, des lignes qui les relient et des surfaces qui remplissent les espaces.</p>
+    </section>
+
+    <ul class="grille">
+      <li class="carte">
+        <img src="assets/mesh/vertices.svg" alt="Cube dont les 8 sommets sont marqués par un point" width="120" height="120">
+        <h3>Vertices</h3>
+        <p>Les sommets : de simples points dans l'espace. Au singulier, on dit un « vertex ».</p>
+        <p class="carte-exemple">Un cube en a 8.</p>
+      </li>
+      <li class="carte">
+        <img src="assets/mesh/edges.svg" alt="Cube dont les 12 arêtes sont tracées en blanc" width="120" height="120">
+        <h3>Edges</h3>
+        <p>Les arêtes : chacune est une ligne droite qui relie deux vertices.</p>
+        <p class="carte-exemple">Un cube en a 12.</p>
+      </li>
+      <li class="carte">
+        <img src="assets/mesh/faces.svg" alt="Cube plein dont on voit 3 faces" width="120" height="120">
+        <h3>Faces</h3>
+        <p>Les surfaces : chacune est entourée d'au moins trois edges. C'est la partie visible sur l'image finale.</p>
+        <p class="carte-exemple">Un cube en a 6.</p>
+      </li>
+    </ul>
+
+    <section class="lecon">
+      <h3>Modifier un mesh</h3>
+      <ol>
+        <li>Sélectionne ton objet et appuie sur <kbd>Tab</kbd> pour passer en Edit Mode.</li>
+        <li>Choisis ce que tu veux sélectionner, avec les touches au-dessus des lettres : <kbd>1</kbd> pour les vertices, <kbd>2</kbd> pour les edges, <kbd>3</kbd> pour les faces.</li>
+        <li>Transforme ta sélection : <kbd>G</kbd> pour déplacer, <kbd>R</kbd> pour tourner, <kbd>S</kbd> pour changer la taille, <kbd>E</kbd> pour extruder, c'est-à-dire faire sortir de la matière.</li>
+        <li>Appuie encore sur <kbd>Tab</kbd> pour revenir en Object Mode.</li>
+      </ol>
+    </section>
+
+    <section class="lecon">
+      <h3>Triangles, quads et n-gons</h3>
+      <p>Une face à 3 côtés est un triangle, une face à 4 côtés est un quad, et au-delà de 4 on parle de n-gon.</p>
+      <p>Utilise surtout des quads : ils se découpent et se lissent plus proprement, par exemple avec le modifier Subdivision.</p>
+    </section>
+
+    <section class="lecon partie">
+      <h2>2. Les modifiers</h2>
+      <p>Un modifier change la forme d'un objet automatiquement, sans toucher au mesh d'origine. Tu peux le régler, le désactiver ou le supprimer à tout moment.</p>
+    </section>
+
+    <section class="lecon">
+      <h3>Ajouter un modifier</h3>
       <ol>
         <li>Sélectionne ton objet.</li>
         <li>Dans le panneau des propriétés, ouvre l'onglet avec la clé à molette.</li>
@@ -32,13 +79,13 @@
     </section>
 
     <section class="lecon">
-      <h2>L'ordre compte</h2>
+      <h3>L'ordre compte</h3>
       <p>Les modifiers se calculent de haut en bas : chacun part du résultat du précédent. Avec les mêmes modifiers dans un autre ordre, tu peux obtenir une autre forme.</p>
       <p>Exemple : place Mirror au-dessus de Subdivision. L'objet est d'abord complété, puis lissé en entier, et la jointure au milieu reste propre.</p>
     </section>
 
     <section class="lecon">
-      <h2>Appliquer un modifier</h2>
+      <h3>Appliquer un modifier</h3>
       <p>« Apply » rend le résultat définitif : le modifier disparaît et la forme devient modifiable point par point. Attends d'en avoir vraiment besoin, car tu perds les réglages.</p>
     </section>
 
@@ -62,6 +109,10 @@
       <a href="quiz.html" class="bouton">Faire le quiz</a>
     </section>
   </main>
+
+  <footer>
+    <p>Icônes des modifiers : <a href="https://projects.blender.org/blender/blender">Blender</a>, licence GNU GPL.</p>
+  </footer>
 
   <script src="js/modifieur.js"></script>
   <script src="data/modifiers.js"></script>

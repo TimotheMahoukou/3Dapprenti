@@ -313,3 +313,42 @@ a {
     background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("../assets/fond.png");
   }
 }
+
+/* Cours sur le mesh */
+.grille {
+  list-style: none;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1rem;
+}
+
+.grille h3 {
+  margin-bottom: 0.75rem;
+}
+
+.lecon h2 {
+  font-size: 2rem;
+}
+
+.partie {
+  margin-top: 5rem;
+}
+
+kbd {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid #666;
+  border-radius: 4px;
+  background: var(--carte);
+  font: inherit;
+  font-size: 0.9em;
+}
+
+footer {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1rem;
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+}
